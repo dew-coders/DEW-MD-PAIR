@@ -74,7 +74,11 @@ router.get('/', async (req, res) => {
             sock.ev.on("connection.update", async (s) => {
                 const { connection, lastDisconnect, qr } = s;
 
-                if (qr && !res.writableEnded) await res.end(await QRCode.toBuffer(qr));
+                if (qr && !res.writableEnded) {
+                    res.setHeader('Content-Type', 'image/png');
+                    res.setHeader('Cache-Control', 'no-store');
+                    await res.end(await QRCode.toBuffer(qr));
+                }
 
                 if (connection == "open") {
                     finished = true;

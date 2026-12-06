@@ -9,6 +9,18 @@ let server = require('./qr'),
     code = require('./pair');
 require('events').EventEmitter.defaultMaxListeners = 500;
 
+// Allow the DEW-MD web frontend (or any host) to call this API from a browser.
+app.use((req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    if (req.method === 'OPTIONS') {
+        return res.sendStatus(204);
+    }
+    next();
+});
+
 // Pairing folders are removed after a successful pair. This clears folders left
 // behind by a crashed or abandoned request so a busy server does not fill disk.
 const TEMP_DIR = path.join(__dirname, 'temp');
