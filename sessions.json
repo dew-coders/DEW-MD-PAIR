@@ -1,0 +1,17 @@
+[
+  {
+    "sessionId": "test-id-123",
+    "phoneNumber": "94701515609",
+    "createdAt": "2026-12-05T00:08:51.168Z"
+  },
+  {
+    "sessionId": "test-session-id",
+    "phoneNumber": "94701515609",
+    "createdAt": "2026-12-05T00:09:03.327Z"
+  },
+  {
+    "sessionId": "test-123",
+    "phoneNumber": "94701515609",
+    "createdAt": "2026-12-05T00:09:43.153Z"
+  }
+]
